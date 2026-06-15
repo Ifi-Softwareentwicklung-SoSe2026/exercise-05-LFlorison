@@ -19,7 +19,7 @@ tags: [Sommersemester2026, Softwareentwicklung, Übung05]
 
 -->
 
-[![LiaScript Course](https://raw.githubusercontent.com/LiaScript/LiaScript/master/badges/course.svg)](https://liascript.github.io/course/?https://raw.githubusercontent.com/Ifi-Softwareentwicklung-SoSe2026/exercise_05/refs/heads/main/README.md)
+[![LiaScript Course](https://raw.githubusercontent.com/LiaScript/LiaScript/master/badges/course.svg)](https://liascript.github.io/course/?https://raw.githubusercontent.com/Ifi-Softwareentwicklung-SoSe2026/exercise-05-LFlorison/refs/heads/main/README.md)
 
 # Aufgabe 05
 
@@ -136,4 +136,77 @@ Kevin ersetzt den folgenden Platzhalter mit einem LiaScript-kompatiblen PlantUML
 - [plantUml Editor](https://pantuml.com)
 - paste and copy your code! Mit Reloads verlieren Sie Ihre Eingaben, daher vorher sichern!
 
-<!-- kevin:uml-diagram -->
+<!-- kevin-uml:start -->
+```text @plantUML
+@startuml
+skinparam classAttributeIconSize 0
+
+class Gruppe {
+    - name: String
+    - teams: List<Mannschaft>
+    + addTeam(team: Mannschaft): void
+}
+
+class Mannschaft {
+    - name: String
+    + getName(): String
+}
+
+class Spiel {
+    - id: String
+    - homeTeam: Mannschaft
+    - awayTeam: Mannschaft
+    - dateTime: DateTime
+    - result: String
+    - odds: Map<String, Double>
+    + setResult(result: String): void
+    + setOdd(type: String, value: Double): void
+    + getOdd(type: String): Double
+}
+
+class Benutzer {
+    - name: String
+    - balance: double
+    + updateBalance(amount: double): void
+}
+
+class Wette {
+    - user: Benutzer
+    - betType: String
+    - odd: double
+    - stake: double
+    - isProcessed: boolean
+    + evaluate(gameResult: String): double
+}
+
+class PersistenceManager {
+    + saveTournament(games: List<Spiel>, teams: List<Mannschaft>): void
+    + loadTournament(): List<Spiel>
+    + saveBets(bets: List<Wette>): void
+    + loadBets(): List<Wette>
+}
+
+class BettingSystem {
+    - games: List<Spiel>
+    - users: List<Benutzer>
+    - bets: List<Wette>
+    + initTournament(): void
+    + printGames(): void
+    + setOdd(gameId: String, type: String, odd: double): void
+    + getOdd(gameId: String, type: String): double
+    + placeBid(userName: String, gameId: String, type: String, amount: double): void
+    + processResult(gameId: String, result: String): void
+}
+
+Gruppe "1" *-- "*" Mannschaft : enthält
+Spiel "*" o-- "2" Mannschaft : beteiligt
+Spiel "1" *-- "*" Wette : bezieht sich auf
+Benutzer "1" -- "*" Wette : platziert
+BettingSystem ..> PersistenceManager : nutzt
+BettingSystem "1" *-- "*" Spiel : verwaltet
+BettingSystem "1" *-- "*" Benutzer : verwaltet
+
+@enduml
+```
+@plantUML.eval(png)
+<!-- kevin-uml:end -->
